@@ -43,7 +43,7 @@
     to{transform:translate(70px,50px) scale(1.15)}
   }
 
-  .wrap{max-width:1100px;margin:0 auto;padding:70px 24px 100px;position:relative;z-index:1}
+  .wrap{max-width:1100px;margin:0 auto;padding:46px 24px 100px;position:relative;z-index:1}
 
   /* entrance animation */
   @keyframes fadeUp{
@@ -52,24 +52,29 @@
   }
   .hero-in{opacity:0;animation:fadeUp .8s cubic-bezier(.2,.7,.2,1) forwards}
 
-  h1{
+  /* top header */
+  .topbar{
+    position:sticky;top:0;z-index:15;
+    background:rgba(10,22,34,.75);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(233,243,244,.08);
+  }
+  .topbar-in{
+    max-width:1100px;margin:0 auto;
+    padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:12px 20px;flex-wrap:wrap;
+  }
+  .brand{
     font-family:"Bricolage Grotesque",sans-serif;
     font-weight:750;
-    font-size:clamp(34px,5.5vw,60px);
-    letter-spacing:-.02em;
-    text-align:center;
-    margin-bottom:60px;
+    font-size:22px;
+    letter-spacing:-.01em;
+    color:var(--ink);
+    text-decoration:none;
   }
-  h1 span{
-    color:var(--gold);
-    background:linear-gradient(100deg,var(--gold) 40%,#FFE2A3 50%,var(--gold) 60%);
-    background-size:250% 100%;
-    -webkit-background-clip:text;
-    background-clip:text;
-    -webkit-text-fill-color:transparent;
-    animation:shimmer 5s linear infinite;
-  }
-  @keyframes shimmer{to{background-position:-250% 0}}
+  @media(max-width:640px){.topbar-in{justify-content:center}}
 
   .contact{
     display:flex;
@@ -77,7 +82,6 @@
     flex-wrap:wrap;
     align-items:center;
     gap:10px;
-    margin:-40px 0 22px;
   }
   .contact a{
     color:var(--gold);
@@ -105,7 +109,7 @@
     font-family:"Bricolage Grotesque",sans-serif;
     font-weight:400;
     max-width:620px;
-    margin:0 auto 70px;
+    margin:0 auto 44px;
     text-align:center;
     color:var(--dim);
     font-size:19px;
@@ -151,17 +155,38 @@
   .reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:translateY(0)}
 
-  .feature + .feature{margin-top:44px;padding-top:44px;border-top:1px solid rgba(233,243,244,.08)}
-  .feature{
+  /* three square game cards */
+  .games{
     display:grid;
-    grid-template-columns:minmax(0,512px) minmax(0,1fr);
-    gap:44px;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:28px;
+  }
+  @media(max-width:900px){.games{grid-template-columns:1fr;max-width:512px;margin:0 auto}}
+  .game{display:flex;flex-direction:column}
+  .game .desc{display:flex;flex-direction:column;flex:1;padding-top:20px}
+  .game .desc h3{font-size:24px;margin-bottom:12px}
+  .game .desc p{font-size:15.5px;margin-bottom:18px}
+  .game .more{align-self:flex-start;margin-top:auto}
+  .game .stats{gap:8px;margin-bottom:14px}
+  .game .stat{padding:12px 4px 10px}
+  .game .stat b{font-size:21px}
+  .game .stat .dot{top:8px;right:8px}
+
+  /* wide Fortnite card */
+  .wide{
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+    gap:40px;
     align-items:center;
   }
-  @media(max-width:900px){
-    .feature{grid-template-columns:1fr;gap:26px}
-    .feature > :first-child{width:100%;max-width:512px;margin:0 auto}
+  @media(max-width:900px){.wide{grid-template-columns:1fr;gap:24px}}
+  .frame.rect .img{aspect-ratio:16/9;position:relative}
+  .frame.rect .img .bg{
+    position:absolute;inset:-30px;
+    background:url(PFP.png) center/cover;
+    filter:blur(26px) brightness(.55);
   }
+  .frame.rect .img img{position:relative;width:auto;height:100%;margin:0 auto}
   .desc{color:var(--dim);font-size:16.5px;line-height:1.7}
   .desc h3{
     font-family:"Bricolage Grotesque",sans-serif;
@@ -337,7 +362,6 @@
   @media(prefers-reduced-motion:reduce){
     .glow,.hero-in,.tag i,.bob,.stat .dot{animation:none}
     .hero-in{opacity:1}
-    h1 span{animation:none;-webkit-text-fill-color:var(--gold)}
     .reveal{opacity:1;transform:none;transition:none}
     .stat{opacity:1;transform:none;transition:none}
     .head .line{transform:none;transition:none}
@@ -352,48 +376,65 @@
 <div class="cursor-glow"></div>
 <div class="glow g1"></div>
 <div class="glow g2"></div>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#">Anthony Taravella</a>
+    <nav class="contact"><a href="mailto:agtara317@gmail.com">agtara317@gmail.com</a><a href="tel:7186084053">718-608-4053</a><a class="resume" href="Resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+  </div>
+</header>
 <div class="wrap">
-  <h1 class="hero-in">Anthony Taravella <span>Portfolio</span></h1>
-  <p class="contact hero-in" style="animation-delay:.15s"><a href="mailto:agtara317@gmail.com">agtara317@gmail.com</a><a href="tel:7186084053">718-608-4053</a><a class="resume" href="Resume.pdf" target="_blank" rel="noopener">Resume</a></p>
-  <p class="bio hero-in" style="animation-delay:.3s">Solo game developer building on Roblox, UEFN, and Unreal Engine 5.</p>
+  <p class="bio hero-in">Solo game developer building on Roblox, UEFN, and Unreal Engine 5.</p>
 
   <div class="section featured reveal" id="roblox">
     <div class="head"><h2>Roblox Games</h2><span class="tag"><i></i>Featured</span><span class="line"></span></div>
-    <div class="feature">
-      <div class="bob">
-        <a class="frame" href="https://www.roblox.com/games/71593571625633/Survive-the-River" target="_blank" rel="noopener">
-          <div class="img"><img src="RiverIcon.png" alt="Survive the River"></div>
-        </a>
-      </div>
-      <div class="desc">
-        <h3>Survive the River</h3>
-        <div class="stats">
-          <div class="stat" style="--i:0" id="live-visits"><b>—</b><span>Visits</span></div>
-          <div class="stat live" style="--i:1" id="live-ccu"><i class="dot" title="Live"></i><span>Live CCU</span><b>—</b></div>
-          <div class="stat" style="--i:2" id="live-liked"><b>—</b><span>Liked</span></div>
+    <div class="games">
+      <div class="game">
+        <div class="bob">
+          <a class="frame" href="https://www.roblox.com/games/71593571625633/Survive-the-River" target="_blank" rel="noopener">
+            <div class="img"><img src="RiverIcon.png" alt="Survive the River"></div>
+          </a>
         </div>
-        <p>A co-op boat survival shooter. Up to four players ride a boat downriver through themed biomes, shooting enemies attacking from the water, land, and sky while upgrading their guns and boat mid-run.</p>
-        <a class="more" href="https://www.roblox.com/games/71593571625633/Survive-the-River" target="_blank" rel="noopener">More info</a>
+        <div class="desc">
+          <h3>Survive the River</h3>
+          <div class="stats">
+            <div class="stat" style="--i:0" id="live-visits"><b>—</b><span>Visits</span></div>
+            <div class="stat live" style="--i:1" id="live-ccu"><i class="dot" title="Live"></i><span>Live CCU</span><b>—</b></div>
+            <div class="stat" style="--i:2" id="live-liked"><b>—</b><span>Liked</span></div>
+          </div>
+          <p>A co-op boat survival shooter. Up to four players ride a boat downriver through themed biomes, shooting enemies attacking from the water, land, and sky while upgrading their guns and boat mid-run.</p>
+          <a class="more" href="https://www.roblox.com/games/71593571625633/Survive-the-River" target="_blank" rel="noopener">More info</a>
+        </div>
       </div>
-    </div>
 
-    <div class="feature reveal">
-      <a class="frame" href="https://www.roblox.com/games/70953091928109/SILENCE" target="_blank" rel="noopener">
-        <div class="img"><img src="SilenceIcon.png" alt="Silence"></div>
-      </a>
-      <div class="desc">
-        <h3>Silence</h3>
-        <p>An escape-horror game across three maps: The Hallways, The Depot, and The Farm.</p>
-        <a class="more" href="https://www.roblox.com/games/70953091928109/SILENCE" target="_blank" rel="noopener">More info</a>
+      <div class="game">
+        <a class="frame" href="https://www.roblox.com/games/89912269155150/Collect-1-Billion-Bananas" target="_blank" rel="noopener">
+          <div class="img"><img src="BananaIcon.png" alt="Collect 1 Billion Bananas"></div>
+        </a>
+        <div class="desc">
+          <h3>Collect 1 Billion Bananas</h3>
+          <p>A banana-growing tycoon. Plant banana trees, catch the bananas that fall, and throw them into your storage to earn cash, then unlock bigger plots, hire helpers, and rebirth.</p>
+          <a class="more" href="https://www.roblox.com/games/89912269155150/Collect-1-Billion-Bananas" target="_blank" rel="noopener">More info</a>
+        </div>
+      </div>
+
+      <div class="game">
+        <a class="frame" href="https://www.roblox.com/games/70953091928109/SILENCE" target="_blank" rel="noopener">
+          <div class="img"><img src="SilenceIcon.png" alt="Silence"></div>
+        </a>
+        <div class="desc">
+          <h3>Silence</h3>
+          <p>An escape-horror game across three maps: The Hallways, The Depot, and The Farm.</p>
+          <a class="more" href="https://www.roblox.com/games/70953091928109/SILENCE" target="_blank" rel="noopener">More info</a>
+        </div>
       </div>
     </div>
   </div>
 
   <div class="section reveal">
     <div class="head"><h2>Fortnite Profile</h2><span class="line"></span></div>
-    <div class="feature">
-      <a class="frame" href="https://fortnite.gg/creator/spidrmonkey" target="_blank" rel="noopener">
-        <div class="img"><img src="PFP.png" alt="Fortnite Developer Profile"></div>
+    <div class="wide">
+      <a class="frame rect" href="https://fortnite.gg/creator/spidrmonkey" target="_blank" rel="noopener">
+        <div class="img"><div class="bg"></div><img src="PFP.png" alt="Fortnite Developer Profile"></div>
       </a>
       <div class="desc">
         <h3>Fortnite Developer Profile</h3>
@@ -437,7 +478,7 @@
     entries.forEach(e=>{
       if(e.isIntersecting){
         e.target.classList.add('in');
-        e.target.querySelectorAll(':scope > .feature [data-count]').forEach(countUp);
+        e.target.querySelectorAll('[data-count]').forEach(countUp);
         io.unobserve(e.target);
       }
     });
