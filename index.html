@@ -499,10 +499,13 @@
   const shown = {};
   function showLive(id, n, suffix){
     const tile = document.getElementById(id);
-    if(!tile || shown[id] === 'fallback') return;
+    if(!tile) return;
     suffix = suffix || '';
     const b = tile.querySelector('b');
-    if(!shown[id]){
+    if(shown[id] === 'fallback'){ // live data came back after a failed load
+      shown[id] = true;
+      b.textContent = n.toLocaleString('en-US') + suffix;
+    }else if(!shown[id]){
       shown[id] = true;
       b.dataset.count = String(n);
       b.dataset.suffix = suffix;
